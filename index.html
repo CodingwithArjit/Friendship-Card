@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Friendship Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            padding: 20px;
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        header {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            color: #5a6c7d;
+            font-weight: 600;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        main {
+            padding: 40px 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .message-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            text-align: right;
+            color: #4a5568;
+            margin-top: 10px;
+        }
+
+        .photo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-frame {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            position: relative;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .friends-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-frame:hover .friends-image {
+            transform: scale(1.1);
+        }
+
+        .photo-caption {
+            margin-top: 15px;
+            font-style: italic;
+            color: #5a6c7d;
+            text-align: center;
+        }
+
+        .memory-section {
+            grid-column: 1 / -1;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .memory-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4a5568;
+        }
+
+        .memory-content {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .memory-content {
+                flex-direction: column;
+            }
+        }
+
+        .memory-text {
+            flex: 1;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .memory-image {
+            flex: 0 0 150px;
+            height: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .memory-image:hover {
+            transform: rotate(5deg);
+        }
+
+        .memory-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        footer {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            padding: 20px;
+            text-align: center;
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .interactive-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: white;
+            color: #4a5568;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .interactive-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            background: #4a5568;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <header>
+            <div class="floating-hearts">
+                <div class="heart" style="top: 10%; left: 15%; animation-delay: 0s;">❤</div>
+                <div class="heart" style="top: 20%; left: 80%; animation-delay: 1s;">❤</div>
+                <div class="heart" style="top: 60%; left: 10%; animation-delay: 2s;">❤</div>
+                <div class="heart" style="top: 70%; left: 85%; animation-delay: 3s;">❤</div>
+                <div class="heart" style="top: 40%; left: 50%; animation-delay: 4s;">❤</div>
+            </div>
+            <h1>To My Dearest Friend</h1>
+            <p class="header-subtitle">A Digital Token of Our Friendship</p>
+        </header>
+
+        <main>
+            <section class="message-section">
+                <div class="message">
+                    <p>
+                        Hello Sweta, <br>
+                        So the story began like this… <br>
+It was September, the third day of our college. That’s when I saw you for the very first time. At first, I just looked and ignored, but then I found out that you were staying in the same hostel as me. Later, I learned that you were also doing B.Tech and in your first year too.<br>
+Slowly, I don’t know why, but I started feeling that I should talk to you. The problem was—I had never spoken to anyone like that before, so I didn’t know what to do (and honestly, I was a little scared of you 🤧).<br>
+Eventually, I got your number (I’ve already told you how I got it), but I didn’t message you because I didn’t have the courage. I thought maybe I’d start a conversation on Instagram, but I couldn’t find your ID.<br> 
+At last, after a long 15 months, I finally messaged you on 15th November 2025 and asked for friendship. That’s how our conversations began.
+Yes, it’s true that you scold me a lot and sometimes get angry with me, but I know one thing for sure—there’s love even in a friend’s scolding. ❤️
+</p>
+                </div>
+                <div class="signature">Forever your friend</div>
+            </section>
+
+           <section class="photo-section">
+    <div class="photo-frame">
+        <!-- Replace placeholder with actual image -->
+        <div class="friends-image" style="height: 300px; background: linear-gradient(45deg, #a1c4fd, #c2e9fb); display: flex; justify-content: center; align-items: center; color: white; font-size: 1.5rem;">
+              Our Friendship Photo <br>
+              ( Abhi Ni H ) <br>
+        </div>
+
+        <!-- Add your real photo below -->
+        <img src="sweta.jpg.jpg" alt="Friendship Photo" style="margin-top: 15px; width: 100%; max-width: 400px; border-radius: 10px;">
+    </div>
+    <p class="photo-caption">Together through every season</p>
+</section>
+            <section class="memory-section">
+                <h2 class="memory-title">A Special Memory</h2>
+                <div class="memory-content">
+                    <div class="memory-text">
+                    <p>It wasn’t something very special, but yeah, kind of funny. It was during the 2nd semester exams, the last day. I had gathered a lot of courage and came outside your class in C-Block 504. Before I could say anything, you were already outside, and I was just standing there thinking how I should talk to you. While I was still overthinking, you went inside the class. My friend said, “Bro, no one gets this nervous, just go!” But then you went inside, and I couldn’t talk, and then the holidays started. <br>
+Do you remember, the ETE exams were going on? That Morning we had our SCOD exam. I gathered all my courage and sat next to you in the Bus for the first time. Honestly, I was so nervous, it felt like my blood was flowing in reverse inside my body 🙂😂 <br>
+</p>
+                    </div>
+                    <div class="memory-image">
+                        <!-- In a real implementation, replace with actual image -->
+                        <div style="height: 100%; background: linear-gradient(45deg, #ffd89b, #19547b); display: flex; justify-content: center; align-items: center; color: white;">
+                            College Memory
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Friendship isn't about whom you have known the longest, but about who came and never left your side.</p>
+            <button class="interactive-button">Save This Memory</button>
+        </footer>
+    </div>
+
+    <script>
+        // Add interactive functionality
+        document.querySelector('.interactive-button').addEventListener('click', function() {
+            this.textContent = "Memory Saved! ❤";
+            this.style.background = "#4a5568";
+            this.style.color = "white";
+            
+            // Create a temporary celebration effect
+            const button = this;
+            setTimeout(() => {
+                button.innerHTML = "Save This Memory";
+                button.style.background = "white";
+                button.style.color = "#4a5568";
+            }, 2000);
+        });
+
+        // Add floating hearts animation
+        const heartsContainer = document.querySelector('.floating-hearts');
+        
+        // Function to create a new heart
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            
+            // Random position
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            const delay = Math.random() * 5;
+            
+            heart.style.left = `${left}%`;
+            heart.style.top = `${top}%`;
+            heart.style.animationDelay = `${delay}s`;
+            
+            heartsContainer.appendChild(heart);
+            
+            // Remove heart after animation completes
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        
+        // Create hearts periodically
+        setInterval(createHeart, 1000);
+    </script>
+</body>
+</html>
